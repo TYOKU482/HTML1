@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>今日の語彙制限</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .ban { font-size: 24px; font-weight: bold; color: crimson; }
+    textarea { width: 100%; height: 150px; margin-top: 10px; }
+    #warn { color: red; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>今日の語彙制限</h1>
+
+<div id="rule" class="ban"></div>
+<textarea id="input" placeholder="ここに書け、ボス。"></textarea>
+<div id="warn"></div>
+
+<script>
+  // 禁止文字をランダム決定
+  const bans = ["あ", "か", "さ", "た", "な", "ら", "い", "し", "つ", "ね"];
+  const ban = bans[Math.floor(Math.random() * bans.length)];
+  document.getElementById("rule").textContent = `本日は "${ban}" を使うと負けです`;
+
+  const input = document.getElementById("input");
+  const warn = document.getElementById("warn");
+
+  input.addEventListener("input", () => {
+    if (input.value.includes(ban)) {
+      warn.textContent = `アウト。ボス、${ban} を使ってしまっているぞ。`;
+    } else {
+      warn.textContent = "";
+    }
+  });
+</script>
+
+</body>
+</html>
